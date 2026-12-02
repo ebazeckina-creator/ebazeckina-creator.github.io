@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Мой первый вход через Firebase</h1>
+
+<!-- Кнопки, которые вызывают функции входа -->
+<button id="google-btn">Войти через Google</button>
+<button id="github-btn">Войти через GitHub</button>
+
+<p id="status"></p>
+
+<script type="module">
+  // 1. Импорт из CDN (браузер подгрузит модули сам)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithPopup, GoogleAuthProvider, GithubAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  // 2. Ваша конфигурация
+  const firebaseConfig = {
+    apiKey: "AIzaSyDL2wdtGQGoGakVxJaLAi1IQR4z5bsIEXk",
+    authDomain: "lalala-f25eb.firebaseapp.com",
+    projectId: "lalala-f25eb",
+    storageBucket: "lalala-f25eb.firebasestorage.app",
+    messagingSenderId: "493227954465",
+    appId: "1:493227954465:web:faef3849c140836f336e60",
+    measurementId: "G-JKHR8X04Q4"
+  };
+
+  // 3. Инициализация
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // 4. Функции входа (теперь они не экспортируются, а просто доступны в области видимости)
+  async function loginWithGoogle() {
+    const provider = new GoogleAuthProvider();
+    try {
+      const result = await signInWithPopup(auth, provider);
+      document.getElementById('status').innerText = "Вы вошли как: " + result.user.displayName;
+      console.log("Успешный вход через Google:", result.user);
+    } catch (error) {
+      document.getElementById('status').innerText = "Ошибка: " + error.message;
+      console.error("Ошибка при входе через Google:", error.message);
+    }
+  }
+
+  async function loginWithGithub() {
+    const provider = new GithubAuthProvider();
+    try {
+      const result = await signInWithPopup(auth, provider);
+      document.getElementById('status').innerText = "Вы вошли как: " + result.user.displayName;
+      console.log("Успешный вход через GitHub:", result.user);
+    } catch (error) {
+      document.getElementById('status').innerText = "Ошибка: " + error.message;
+      console.error("Ошибка при входе через GitHub:", error.message);
+    }
+  }
+
+  // 5. Привязка событий к кнопкам
+  document.getElementById('google-btn').addEventListener('click', loginWithGoogle);
+  document.getElementById('github-btn').addEventListener('click', loginWithGithub);
+
+  // (Опционально) ваш старый код с датой
+  document.getElementById('demo')?.addEventListener('click', () => {
+    // ... логика для даты, если нужна
+  });
+</script>
+
+<!-- Этот параграф нужен для старой кнопки с датой, если вы её оставите -->
+<p id="demo"></p>
+
+</body>
+</html>
