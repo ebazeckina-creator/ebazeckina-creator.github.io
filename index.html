@@ -70,7 +70,17 @@
     document.getElementById('logout-btn').addEventListener('click', () => {
       signOut(auth);
     });
+  // 1. Регистрируем SW
+    await navigator.serviceWorker.register('./firebase-messaging-sw.js');
 
+    // 2. Ждём полной активации SW (ключевой шаг)
+    const registration = await navigator.serviceWorker.ready;
+
+    // 3. Убеждаемся, что active действительно активирован
+    if (registration.active?.state !== 'activated') {
+      console.warn('SW ещё не активирован, состояние:', registration.active?.state);
+      return;
+    }
     // Управление интерфейсом в зависимости от статуса авторизации
     onAuthStateChanged(auth, (user) => {
       const loginSec = document.getElementById('login-section');
