@@ -25,14 +25,16 @@
     <button id="btn">Разрешить уведомления</button>
     <button id="logout-btn" style="background: #ccc; border: 1px solid #999;">Выйти</button>
   </div>
-  
+  <h3>Данные из БД:</h3>
+<pre id="db-data" style="text-align:left; max-width:600px; margin:20px auto; background:#f5f5f5; padding:10px; min-height:50px;">Загрузка...</pre>
   <br>
   <textarea id="token-box" readonly placeholder="Войдите в аккаунт и нажмите кнопку..."></textarea>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js";
-    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+    import { getDatabase, ref, set, get, onValue, child } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+    
     // Импортируем методы для авторизации
     import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, GithubAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
