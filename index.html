@@ -79,7 +79,8 @@
     // 3. Убеждаемся, что active действительно активирован
     if (registration.active?.state !== 'activated') {
       console.warn('SW ещё не активирован, состояние:', registration.active?.state);
-      return;
+
+      
     }
     // Управление интерфейсом в зависимости от статуса авторизации
     onAuthStateChanged(auth, (user) => {
